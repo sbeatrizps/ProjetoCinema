@@ -14,6 +14,7 @@ namespace CinemaApp.Cadastros
         private List<SessaoViewModel> _sessoes = new();
         private List<FilmeViewModel> _filmes = new();
         private List<SalaViewModel> _salas = new();
+        private long _precoCentavos = 0;
 
         public CadastroSessao(
             IBaseService<Sessao> sessaoService,
@@ -25,6 +26,57 @@ namespace CinemaApp.Cadastros
             _salaService = salaService;
             InitializeComponent();
             CarregaCombos();
+
+            txtPreco.Mask = string.Empty;       
+            txtPreco.ShortcutsEnabled = false;  
+            txtPreco.KeyPress += txtPreco_KeyPress;
+            txtPreco.KeyDown += txtPreco_KeyDown;
+            AtualizaPreco(0);
+        }
+
+        private void AtualizaPreco(long centavos)
+        {
+            _precoCentavos = centavos;
+            txtPreco.Text = (centavos / 100m).ToString("N2"); 
+            txtPreco.SelectionStart = txtPreco.Text.Length;   
+        }
+
+        private void txtPreco_KeyPress(object? sender, KeyPressEventArgs e)
+        {
+            if (char.IsDigit(e.KeyChar))
+            {
+                if (_precoCentavos * 10 + (e.KeyChar - '0') <= 99999)
+                    AtualizaPreco(_precoCentavos * 10 + (e.KeyChar - '0'));
+            }
+            else if (e.KeyChar == (char)Keys.Back)
+            {
+                AtualizaPreco(_precoCentavos / 10); 
+            }
+            e.Handled = true; 
+        }
+
+        private void txtPreco_KeyDown(object? sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Delete)
+            {
+                AtualizaPreco(0); 
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        protected override void LimpaCampos()
+        {
+            base.LimpaCampos();
+            AtualizaPreco(0); 
+        }
+
+        private void PreencheTela(Sessao sessao)
+        {
+            cboFilme.SelectedItem = _filmes.FirstOrDefault(f => f.Id == sessao.Filme?.Id);
+            cboSala.SelectedItem = _salas.FirstOrDefault(s => s.Id == sessao.Sala?.Id);
+            dtpData.Value = sessao.Data;
+            dtpHora.Value = DateTime.Today.Add(sessao.Data.TimeOfDay);
+            AtualizaPreco((long)(sessao.Preco * 100));
         }
 
         private void CarregaCombos()
@@ -48,16 +100,7 @@ namespace CinemaApp.Cadastros
             sessao.Sala = _salaService.ReadById<Sala>(Convert.ToInt32(cboSala.SelectedValue));
             sessao.Data = dtpData.Value.Date;
             sessao.Data += dtpHora.Value.TimeOfDay;
-            decimal.TryParse(txtPreco.Text, out decimal preco);
-            sessao.Preco = preco / 100;
-        }
-
-        private void PreencheTela(Sessao sessao)
-        {
-            cboFilme.SelectedItem = _filmes.FirstOrDefault(f => f.Id == sessao.Filme?.Id);
-            cboSala.SelectedItem = _salas.FirstOrDefault(s => s.Id == sessao.Sala?.Id);
-            dtpData.Value = sessao.Data;
-            dtpHora.Value = DateTime.Today.Add(sessao.Data.TimeOfDay);
+            sessao.Preco = _precoCentavos / 100m;
         }
 
         protected override void Salvar()

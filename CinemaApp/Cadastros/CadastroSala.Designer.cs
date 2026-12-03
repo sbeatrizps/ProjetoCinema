@@ -54,10 +54,10 @@
             tabPageCadastro.Controls.Add(nudAssentos);
             tabPageCadastro.Controls.Add(nudFileiras);
             tabPageCadastro.Controls.Add(nudCapacidade);
-            tabPageCadastro.Location = new Point(4, 29);
-            tabPageCadastro.Margin = new Padding(3, 5, 3, 5);
-            tabPageCadastro.Padding = new Padding(3, 5, 3, 5);
-            tabPageCadastro.Size = new Size(639, 595);
+            tabPageCadastro.Location = new Point(4, 24);
+            tabPageCadastro.Margin = new Padding(3, 4, 3, 4);
+            tabPageCadastro.Padding = new Padding(3, 4, 3, 4);
+            tabPageCadastro.Size = new Size(557, 437);
             tabPageCadastro.Controls.SetChildIndex(nudCapacidade, 0);
             tabPageCadastro.Controls.SetChildIndex(txtId, 0);
             tabPageCadastro.Controls.SetChildIndex(nudFileiras, 0);
@@ -70,53 +70,49 @@
             // 
             // tabControlCadastro
             // 
-            tabControlCadastro.Margin = new Padding(3, 5, 3, 5);
-            tabControlCadastro.Size = new Size(647, 628);
+            tabControlCadastro.Margin = new Padding(3, 4, 3, 4);
+            tabControlCadastro.Size = new Size(565, 465);
             // 
             // nudCapacidade
             // 
-            nudCapacidade.Location = new Point(176, 128);
-            nudCapacidade.Margin = new Padding(3, 4, 3, 4);
+            nudCapacidade.Location = new Point(18, 101);
             nudCapacidade.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             nudCapacidade.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudCapacidade.Name = "nudCapacidade";
-            nudCapacidade.Size = new Size(137, 27);
+            nudCapacidade.Size = new Size(120, 23);
             nudCapacidade.TabIndex = 5;
             nudCapacidade.TextAlign = HorizontalAlignment.Center;
             nudCapacidade.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // nudFileiras
             // 
-            nudFileiras.Location = new Point(21, 212);
-            nudFileiras.Margin = new Padding(3, 4, 3, 4);
+            nudFileiras.Location = new Point(233, 41);
             nudFileiras.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             nudFileiras.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudFileiras.Name = "nudFileiras";
-            nudFileiras.Size = new Size(137, 27);
+            nudFileiras.Size = new Size(120, 23);
             nudFileiras.TabIndex = 6;
             nudFileiras.TextAlign = HorizontalAlignment.Center;
             nudFileiras.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // nudAssentos
             // 
-            nudAssentos.Location = new Point(176, 212);
-            nudAssentos.Margin = new Padding(3, 4, 3, 4);
+            nudAssentos.Location = new Point(359, 41);
             nudAssentos.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             nudAssentos.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudAssentos.Name = "nudAssentos";
-            nudAssentos.Size = new Size(137, 27);
+            nudAssentos.Size = new Size(120, 23);
             nudAssentos.TabIndex = 7;
             nudAssentos.TextAlign = HorizontalAlignment.Center;
             nudAssentos.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // nudNumero
             // 
-            nudNumero.Location = new Point(21, 128);
-            nudNumero.Margin = new Padding(3, 4, 3, 4);
+            nudNumero.Location = new Point(107, 41);
             nudNumero.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             nudNumero.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudNumero.Name = "nudNumero";
-            nudNumero.Size = new Size(137, 27);
+            nudNumero.Size = new Size(120, 23);
             nudNumero.TabIndex = 8;
             nudNumero.TextAlign = HorizontalAlignment.Center;
             nudNumero.Value = new decimal(new int[] { 1, 0, 0, 0 });
@@ -125,11 +121,11 @@
             // 
             materialLabel1.AutoSize = true;
             materialLabel1.Depth = 0;
-            materialLabel1.Font = new Font("Roboto", 17.5F, FontStyle.Regular, GraphicsUnit.Pixel);
-            materialLabel1.Location = new Point(21, 99);
+            materialLabel1.Font = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
+            materialLabel1.Location = new Point(107, 19);
             materialLabel1.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             materialLabel1.Name = "materialLabel1";
-            materialLabel1.Size = new Size(117, 24);
+            materialLabel1.Size = new Size(93, 19);
             materialLabel1.TabIndex = 9;
             materialLabel1.Text = "Número Sala";
             // 
@@ -137,11 +133,11 @@
             // 
             materialLabel2.AutoSize = true;
             materialLabel2.Depth = 0;
-            materialLabel2.Font = new Font("Roboto", 17.5F, FontStyle.Regular, GraphicsUnit.Pixel);
-            materialLabel2.Location = new Point(176, 99);
+            materialLabel2.Font = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
+            materialLabel2.Location = new Point(18, 79);
             materialLabel2.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             materialLabel2.Name = "materialLabel2";
-            materialLabel2.Size = new Size(106, 24);
+            materialLabel2.Size = new Size(85, 19);
             materialLabel2.TabIndex = 10;
             materialLabel2.Text = "Capacidade";
             // 
@@ -149,11 +145,11 @@
             // 
             materialLabel3.AutoSize = true;
             materialLabel3.Depth = 0;
-            materialLabel3.Font = new Font("Roboto", 17.5F, FontStyle.Regular, GraphicsUnit.Pixel);
-            materialLabel3.Location = new Point(176, 183);
+            materialLabel3.Font = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
+            materialLabel3.Location = new Point(359, 19);
             materialLabel3.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             materialLabel3.Name = "materialLabel3";
-            materialLabel3.Size = new Size(84, 24);
+            materialLabel3.Size = new Size(66, 19);
             materialLabel3.TabIndex = 12;
             materialLabel3.Text = "Assentos";
             // 
@@ -161,23 +157,24 @@
             // 
             materialLabel4.AutoSize = true;
             materialLabel4.Depth = 0;
-            materialLabel4.Font = new Font("Roboto", 17.5F, FontStyle.Regular, GraphicsUnit.Pixel);
-            materialLabel4.Location = new Point(21, 183);
+            materialLabel4.Font = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
+            materialLabel4.Location = new Point(233, 19);
             materialLabel4.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             materialLabel4.Name = "materialLabel4";
-            materialLabel4.Size = new Size(66, 24);
+            materialLabel4.Size = new Size(52, 19);
             materialLabel4.TabIndex = 11;
             materialLabel4.Text = "Fileiras";
             // 
             // CadastroSala
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(653, 711);
+            ClientSize = new Size(571, 533);
             Location = new Point(0, 0);
-            Margin = new Padding(3, 5, 3, 5);
+            Margin = new Padding(3, 4, 3, 4);
+            MinimumSize = new Size(438, 300);
             Name = "CadastroSala";
-            Padding = new Padding(3, 78, 3, 5);
+            Padding = new Padding(3, 64, 3, 4);
             Text = "CadastroSala";
             tabPageCadastro.ResumeLayout(false);
             tabPageCadastro.PerformLayout();

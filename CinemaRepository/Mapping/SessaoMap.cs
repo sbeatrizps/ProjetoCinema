@@ -11,8 +11,11 @@ namespace CinemaRepository.Mapping
             builder.ToTable("Sessao");
             builder.HasKey(x => x.Id);
             builder.Property(x => x.Data);
-            builder.HasOne(x => x.Sala);            
+            builder.HasOne(x => x.Sala);
             builder.Property(x => x.Preco);
+
+            builder.Navigation(x => x.Sala).AutoInclude();
+            builder.Navigation(x => x.Filme).AutoInclude();
 
         }
     }

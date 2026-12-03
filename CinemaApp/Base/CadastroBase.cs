@@ -13,6 +13,7 @@ namespace CinemaApp.Base
         public CadastroBase()
         {
             InitializeComponent();
+            txtId.Enabled = false;
         }
         #endregion
 
@@ -61,6 +62,7 @@ namespace CinemaApp.Base
 
         private void tabPageConsulta_Enter(object sender, EventArgs e)
         {
+            LimpaCampos();
             CarregaGrid();
         }
 
@@ -111,18 +113,41 @@ namespace CinemaApp.Base
             throw new NotImplementedException();
         }
 
-        private void LimpaCampos()
+        protected virtual void LimpaCampos()
         {
             IsEditMode = false;
-            foreach (var control in tabPageCadastro.Controls)
+            LimpaControles(tabPageCadastro.Controls);
+        }
+
+        private void LimpaControles(Control.ControlCollection controles)
+        {
+            foreach (Control control in controles)
             {
-                if (control is MaterialTextBoxEdit)
-                    ((MaterialTextBoxEdit)control).Clear();
-                if (control is MaterialMaskedTextBox)
-                    ((MaterialMaskedTextBox)control).Clear();
+                switch (control)
+                {
+                    case MaterialTextBoxEdit textBox:
+                        textBox.Clear();
+                        break;
+                    case MaterialMaskedTextBox maskedTextBox:
+                        maskedTextBox.Clear();
+                        break;
+                    case ComboBox comboBox:                
+                        comboBox.SelectedIndex = -1;
+                        comboBox.SelectedIndex = -1; 
+                        break;
+                    case NumericUpDown numericUpDown:
+                        numericUpDown.Value = numericUpDown.Minimum;
+                        break;
+                    case DateTimePicker dateTimePicker:
+                        dateTimePicker.Value = DateTime.Now;
+                        break;
+                }
+
+                if (control.HasChildren)
+                    LimpaControles(control.Controls);     
             }
         }
         #endregion
-             
+
     }
 }

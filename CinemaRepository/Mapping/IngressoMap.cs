@@ -15,6 +15,9 @@ namespace CinemaRepository.Mapping
             builder.Property(x => x.ValorTotal);
             builder.Property(x => x.FormaPagamento).HasMaxLength(100);
             builder.HasMany(x => x.IngressoItens).WithOne(x => x.Ingresso).OnDelete(DeleteBehavior.Cascade);
+            builder.HasMany(x => x.IngressoItens).WithOne(x => x.Ingresso).OnDelete(DeleteBehavior.Cascade);
+            builder.Navigation(x => x.Sessao).AutoInclude();
+            builder.Navigation(x => x.IngressoItens).AutoInclude();
         }
     }
 }

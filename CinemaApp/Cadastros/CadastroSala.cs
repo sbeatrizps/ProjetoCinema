@@ -16,32 +16,57 @@ namespace CinemaApp.Cadastros
         {
             _salaService = salaService;
             InitializeComponent();
+
+            nudCapacidade.Enabled = false;
+            nudCapacidade.Maximum = nudFileiras.Maximum * nudAssentos.Maximum;
+            nudFileiras.ValueChanged += (s, e) => CalculaCapacidade();
+            nudAssentos.ValueChanged += (s, e) => CalculaCapacidade();
+            CalculaCapacidade();
+        }
+
+        private void CalculaCapacidade()
+        {
+            nudCapacidade.Value = nudFileiras.Value * nudAssentos.Value;
+        }
+
+        private bool NumeroJaExiste(int numero, int idAtual)
+        {
+            return _salaService.ReadAll<SalaViewModel>()
+                .Any(s => s.Numero == numero && s.Id != idAtual);
         }
 
         private void PreencheObjeto(Sala sala)
         {
             sala.Numero = (int)nudNumero.Value;
-            sala.Capacidade = (int)nudCapacidade.Value;
             sala.Fileiras = (int)nudFileiras.Value;
             sala.Assentos = (int)nudAssentos.Value;
+            sala.Capacidade = sala.Fileiras * sala.Assentos; 
         }
 
         private void PreencheTela(Sala sala)
         {
             nudNumero.Value = sala.Numero;
-            nudCapacidade.Value = sala.Capacidade;
             nudFileiras.Value = sala.Fileiras;
             nudAssentos.Value = sala.Assentos;
+            CalculaCapacidade(); 
         }
 
         protected override void Salvar()
         {
             try
             {
+                var idAtual = IsEditMode ? Convert.ToInt32(txtId.Text) : 0;
+                if (NumeroJaExiste((int)nudNumero.Value, idAtual))
+                {
+                    MessageBox.Show($"Já existe uma sala com o número {nudNumero.Value}!", "Atenção",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    nudNumero.Focus();
+                    return;
+                }
+
                 if (IsEditMode)
                 {
-                    var id = Convert.ToInt32(txtId.Text);
-                    var sala = _salaService.ReadById<Sala>(id);
+                    var sala = _salaService.ReadById<Sala>(idAtual);
                     PreencheObjeto(sala);
                     _salaService.Update<Sala, Sala, SalaValidator>(sala);
                 }

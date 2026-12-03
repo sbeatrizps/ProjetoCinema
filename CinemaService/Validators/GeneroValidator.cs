@@ -10,7 +10,7 @@ namespace CinemaService.Validators
             RuleFor(genero => genero.Nome)
                 .NotEmpty().WithMessage("Gênero deve ser informado!")
                 .NotNull().WithMessage("Gênero deve ser informado!")
-                .Length(5, 50).WithMessage("Gênero deve conter entre 5 e 50 caracteres");
+                .Length(3, 50).WithMessage("Gênero deve conter entre 3 e 50 caracteres");
         }
     }
 }

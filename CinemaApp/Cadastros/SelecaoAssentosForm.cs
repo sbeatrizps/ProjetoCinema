@@ -6,16 +6,21 @@ public sealed class SelecaoAssentosForm : Form
 {
     private readonly Sala _sala;
     private readonly HashSet<(int Fileira, int Assento)> _ocupados;
+    private readonly HashSet<(int Fileira, int Assento)> _vendidos;
     private readonly List<IngressoItem> _selecionados = new();
     private readonly TableLayoutPanel _layoutAssentos;
     private readonly Button _btnConfirmar;
 
     public IReadOnlyList<IngressoItem> ItensSelecionados => _selecionados;
 
-    public SelecaoAssentosForm(Sala sala, IEnumerable<IngressoItem> itensExistentes)
+    public SelecaoAssentosForm(Sala sala, IEnumerable<IngressoItem> itensExistentes,
+                           IEnumerable<IngressoItem> itensVendidos)
     {
         _sala = sala;
         _ocupados = itensExistentes
+            .Select(item => (item.Fileira, item.Assento))
+            .ToHashSet();
+        _vendidos = itensVendidos
             .Select(item => (item.Fileira, item.Assento))
             .ToHashSet();
 
@@ -32,7 +37,7 @@ public sealed class SelecaoAssentosForm : Form
             AutoSize = true,
             Dock = DockStyle.Top,
             Padding = new Padding(10),
-            Text = "Selecione os assentos desejados. Os assentos cinza já estão no ingresso.",
+            Text = "Selecione os assentos desejados. Cinza: já estão neste ingresso. Vermelho: vendidos.",
             Font = new Font(Font, FontStyle.Bold)
         };
 
@@ -119,7 +124,10 @@ public sealed class SelecaoAssentosForm : Form
 
             for (var assento = 1; assento <= _sala.Assentos; assento++)
             {
-                var ocupado = _ocupados.Contains((fileira, assento));
+                var noIngresso = _ocupados.Contains((fileira, assento));
+                var vendido = _vendidos.Contains((fileira, assento));
+                var indisponivel = noIngresso || vendido;
+
                 var botao = new Button
                 {
                     AutoSize = false,
@@ -127,12 +135,14 @@ public sealed class SelecaoAssentosForm : Form
                     Margin = new Padding(4),
                     Text = assento.ToString(),
                     Tag = (Fileira: fileira, Assento: assento),
-                    Enabled = !ocupado,
-                    BackColor = ocupado ? Color.LightGray : Color.LightGreen,
+                    Enabled = !indisponivel,
+                    BackColor = vendido ? Color.LightCoral     
+                              : noIngresso ? Color.LightGray   
+                              : Color.LightGreen,               
                     FlatStyle = FlatStyle.Flat
                 };
 
-                if (!ocupado)
+                if (!indisponivel)
                     botao.Click += Assento_Click;
 
                 _layoutAssentos.Controls.Add(botao, assento, fileira);

@@ -3,6 +3,7 @@ using CinemaApp.Models;
 using CinemaDomain;
 using CinemaService.Base;
 using CinemaService.Validators;
+using System.ComponentModel;
 
 namespace CinemaApp.Cadastros
 {
@@ -26,9 +27,17 @@ namespace CinemaApp.Cadastros
             _filmeService = filmeService;
             _sessaoService = sessaoService;
             _salaService = salaService;
+
             InitializeComponent();
 
+            txtDataCompra.Enabled = false;   
+            txtValorTotal.Enabled = false;
+            txtClassificacao.Enabled = false; 
+            txtDataFilme.Enabled = false;  
+            txtQuantidade.Enabled = false;
+
             ConfiguraGrid();
+
             cboFilme.SelectedIndexChanged += cboFilme_SelectedIndexChanged;
             cboSessao.SelectedIndexChanged += cboSessao_SelectedIndexChanged;
             cboSessao.Format += cboSessao_Format;
@@ -38,6 +47,10 @@ namespace CinemaApp.Cadastros
             dataGridViewIngressos.CellFormatting += dataGridViewIngressos_CellFormatting;
             dataGridViewIngressos.DataError += dataGridViewIngressos_DataError;
             dataGridViewIngressos.RowsRemoved += dataGridViewIngressos_RowsRemoved;
+            dataGridViewIngressos.CellValueChanged += dataGridViewIngressos_CellValueChanged;
+            dataGridViewIngressos.CurrentCellDirtyStateChanged += dataGridViewIngressos_CurrentCellDirtyStateChanged;
+            dataGridViewIngressos.CellFormatting += dataGridViewIngressos_CellFormatting;
+
             CarregaFilmes();
         }
 
@@ -168,7 +181,13 @@ namespace CinemaApp.Cadastros
                     return;
                 }
 
-                using var formularioAssentos = new SelecaoAssentosForm(sala, _itens);
+                var idAtual = IsEditMode ? Convert.ToInt32(txtId.Text) : 0;
+                var vendidos = _ingressoService.ReadAll<Ingresso>()
+                    .Where(i => i.Sessao.Id == sessao.Id && i.Id != idAtual)
+                    .SelectMany(i => i.IngressoItens)
+                    .ToList();
+
+                using var formularioAssentos = new SelecaoAssentosForm(sala, _itens, vendidos);
                 if (formularioAssentos.ShowDialog(this) != DialogResult.OK)
                     return;
 
@@ -205,6 +224,15 @@ namespace CinemaApp.Cadastros
                 AtualizaValorTotal();
         }
 
+        private void dataGridViewIngressos_CurrentCellDirtyStateChanged(object? sender, EventArgs e)
+        {
+            if (dataGridViewIngressos.IsCurrentCellDirty &&
+                dataGridViewIngressos.CurrentCell is DataGridViewCheckBoxCell)
+            {
+                dataGridViewIngressos.CommitEdit(DataGridViewDataErrorContexts.Commit);
+            }
+        }
+
         private void dataGridViewIngressos_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
         {
             if (e.RowIndex < 0 || dataGridViewIngressos.Columns[e.ColumnIndex].Name != "Valor")
@@ -230,8 +258,13 @@ namespace CinemaApp.Cadastros
 
         private void AtualizaGrid()
         {
+            dataGridViewIngressos.EndEdit();
+            dataGridViewIngressos.CurrentCell = null;
             dataGridViewIngressos.DataSource = null;
-            dataGridViewIngressos.DataSource = _itens;
+
+            if (_itens.Count > 0)
+                dataGridViewIngressos.DataSource = new BindingList<IngressoItem>(_itens);
+
             txtQuantidade.Text = _itens.Count.ToString();
         }
 
@@ -256,7 +289,8 @@ namespace CinemaApp.Cadastros
 
             dataGridViewIngressos.EndEdit();
             ingresso.Documento = txtDocumento.Text.Trim();
-            ingresso.DataCompra = DateTime.Now;
+            if (!IsEditMode)
+                ingresso.DataCompra = DateTime.Now; 
             ingresso.FormaPagamento = cboFormaPagamento.Text;
             ingresso.Sessao = _sessaoService.ReadById<Sessao>(Convert.ToInt32(cboSessao.SelectedValue));
             ingresso.IngressoItens = _itens;
@@ -266,10 +300,22 @@ namespace CinemaApp.Cadastros
         private void PreencheTela(Ingresso ingresso)
         {
             txtDocumento.Text = ingresso.Documento;
-            txtDataCompra.Text = ingresso.DataCompra.ToString("dd/MM/yyyy HH:mm");
             cboFormaPagamento.SelectedItem = ingresso.FormaPagamento;
+
             if (ingresso.Sessao is not null)
+            {
+                cboFilme.SelectedValue = ingresso.Sessao.Filme.Id;
+
+                if (!_sessoes.Any(s => s.Id == ingresso.Sessao.Id))
+                {
+                    var sessaoDoIngresso = _sessaoService.ReadById<SessaoViewModel>(ingresso.Sessao.Id);
+                    CarregaSessoes(_sessoes.Append(sessaoDoIngresso).OrderBy(s => s.Data).ToList());
+                }
+
                 cboSessao.SelectedValue = ingresso.Sessao.Id;
+            }
+
+            txtDataCompra.Text = ingresso.DataCompra.ToString("dd/MM/yyyy HH:mm");
             _itens = ingresso.IngressoItens ?? new List<IngressoItem>();
             AtualizaGrid();
             AtualizaValorTotal();
